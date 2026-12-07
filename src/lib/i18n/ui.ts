@@ -17,6 +17,7 @@ const tr = {
     projects: { label: 'Projelerim', short: 'Projeler' },
     apps: { label: 'Uygulamalarım', short: 'Uygulamalar' },
     games: { label: 'Oyunlarım', short: 'Oyunlar' },
+    youtube: { label: 'YouTube', short: 'YouTube' },
     blog: { label: 'Blog', short: 'Blog' },
     notes: { label: 'Öğrenme Notları', short: 'Notlar' },
     series: { label: 'Çalışmalarım', short: 'Çalışmalar' },
@@ -121,6 +122,13 @@ const tr = {
     description: 'Geliştirdiğim oyunları keşfet.',
     open: 'Oyunun sayfasını aç',
     soon: 'Yakında',
+  },
+  youtube: {
+    description: 'YouTube kanalımdaki derslerin etkileşimli tahtaları, oynatma listelerine göre.',
+    openPlaylist: 'Oynatma listesini aç',
+    openLesson: 'Dersi aç',
+    lessons: (count: number) => `${count} ders`,
+    screens: (count: number) => `${count} ekran`,
   },
   projects: {
     title: 'Projelerim',
@@ -274,6 +282,7 @@ const en: Dictionary = {
     projects: { label: 'My Projects', short: 'Projects' },
     apps: { label: 'My Apps', short: 'Apps' },
     games: { label: 'My Games', short: 'Games' },
+    youtube: { label: 'YouTube', short: 'YouTube' },
     blog: { label: 'Blog', short: 'Blog' },
     notes: { label: 'Learning Notes', short: 'Notes' },
     series: { label: 'Study Series', short: 'Series' },
@@ -378,6 +387,13 @@ const en: Dictionary = {
     description: 'Explore the games I build.',
     open: 'Open game page',
     soon: 'Coming soon',
+  },
+  youtube: {
+    description: 'Interactive whiteboards from the lessons on my YouTube channel, grouped by playlist.',
+    openPlaylist: 'Open playlist',
+    openLesson: 'Open lesson',
+    lessons: (count: number) => plural(count, 'lesson', 'lessons'),
+    screens: (count: number) => plural(count, 'screen', 'screens'),
   },
   projects: {
     title: 'My Projects',

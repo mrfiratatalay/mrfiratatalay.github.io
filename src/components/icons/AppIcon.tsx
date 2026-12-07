@@ -35,6 +35,7 @@ function IconArtwork({ name, id }: { name: IconName; id: string }) {
     projects: ['#faf4e9', '#e8dcc9'],
     apps: ['#eff8ee', '#d3e4d0'],
     games: ['#fdf1ef', '#efd3cf'],
+    youtube: ['#fdf1ef', '#efd3cf'],
     blog: ['#fafbfc', '#dce3e9'],
     notes: ['#fffef9', '#f3efdc'],
     series: ['#eef5ef', '#d8e6dc'],
@@ -104,6 +105,15 @@ function IconArtwork({ name, id }: { name: IconName; id: string }) {
           <circle cx="49" cy="34" r="2.4" fill={paint('yellow')} />
           <circle cx="39" cy="34" r="2.4" fill={paint('blue')} />
           <circle cx="44" cy="38.5" r="2.4" fill={paint('green')} />
+        </>
+      );
+      break;
+    case 'youtube':
+      artwork = (
+        <>
+          <rect x="7" y="17" width="50" height="34" rx="10" fill="#7a1a14" opacity=".2" />
+          <rect x="7" y="14" width="50" height="34" rx="10" fill="#e3342b" />
+          <path d="M27 23.5v15l13-7.5Z" fill="#fff" />
         </>
       );
       break;

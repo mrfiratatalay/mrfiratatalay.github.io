@@ -15,6 +15,7 @@ const surfaces: Record<IOSIconName, [string, string]> = {
   projects: ['#fff', '#f5f7fb'],
   apps: ['#eff8ee', '#d1e5ce'],
   games: ['#ff5a4a', '#d4141c'],
+  youtube: ['#fff', '#f5f3f2'],
   blog: ['#fff', '#f4f7fa'],
   notes: ['#fff', '#f6f6f5'],
   series: ['#ffa92e', '#f27406'],
@@ -87,6 +88,14 @@ export default function IOSAppIcon({ name, size, className }: Props) {
           <circle cx="49" cy="33" r="2.4" fill="#f2b51d" />
           <circle cx="39" cy="33" r="2.4" fill="#2f8ad6" />
           <circle cx="44" cy="37.5" r="2.4" fill="#3a9b5c" />
+        </>
+      );
+      break;
+    case 'youtube':
+      artwork = (
+        <>
+          <rect x="8" y="16" width="48" height="32" rx="10" fill="#e3342b" />
+          <path d="M27 24v16l13.5-8Z" fill="#fff" />
         </>
       );
       break;

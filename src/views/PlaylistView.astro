@@ -1,0 +1,49 @@
+---
+/** Bir oynatma listesinin dersleri; her ders kendi lab sayfasında açılır. */
+import { ArrowUpRight } from 'lucide-react';
+import Window from '../components/desktop/Window.astro';
+import AppIcon from '../components/icons/AppIcon.tsx';
+import DesktopLayout from '../layouts/DesktopLayout.astro';
+import { localePaths } from '../lib/content/urls.ts';
+import type { Locale } from '../lib/i18n/locales.ts';
+import { useTranslations } from '../lib/i18n/ui.ts';
+import type { Playlist } from '../lib/site/youtube.ts';
+
+interface Props {
+  locale: Locale;
+  playlist: Playlist;
+}
+
+const { locale, playlist } = Astro.props;
+const t = useTranslations(locale);
+const paths = localePaths(locale);
+const title = playlist.name[locale];
+---
+
+<DesktopLayout locale={locale} title={title} description={playlist.description[locale]} section="youtube">
+  <Window locale={locale} id="main" variant="main" title={title} icon="youtube" section="youtube" closeHref={paths.home} backHref={paths.youtube} backLabel={t.sections.youtube.label}>
+    <header class="page-head">
+      <p class="page-head__eyebrow"><AppIcon name="youtube" /> {t.sections.youtube.label}</p>
+      <h1 class="page-title" lang="tr">{title}</h1>
+      <p class="page-lead">{playlist.description[locale]}</p>
+    </header>
+    <ul class="app-directory">
+      {playlist.lessons.map((lesson) => (
+        <li>
+          <a class="app-directory__entry" href={lesson.href}>
+            <AppIcon name="youtube" size={72} />
+            <div class="app-directory__details">
+              <h2>{lesson.title[locale]}</h2>
+              <p>{lesson.description[locale]}</p>
+              <p class="app-directory__platforms">{t.youtube.screens(lesson.screens)}</p>
+            </div>
+            <span class="app-directory__action">
+              <span>{t.youtube.openLesson}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Window>
+</DesktopLayout>

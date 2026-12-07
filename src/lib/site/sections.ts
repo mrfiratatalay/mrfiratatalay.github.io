@@ -9,6 +9,7 @@ export type SectionId =
   | 'projects'
   | 'apps'
   | 'games'
+  | 'youtube'
   | 'blog'
   | 'notes'
   | 'series'
@@ -22,6 +23,7 @@ export type IconName =
   | 'projects'
   | 'apps'
   | 'games'
+  | 'youtube'
   | 'blog'
   | 'notes'
   | 'series'
@@ -38,7 +40,7 @@ export interface Section {
   icon: IconName;
 }
 
-const ORDER = ['about', 'projects', 'apps', 'games', 'blog', 'notes', 'series', 'contact'] as const;
+const ORDER = ['about', 'projects', 'apps', 'games', 'youtube', 'blog', 'notes', 'series', 'contact'] as const;
 
 /** Bölümler, istenen dildeki adları ve adresleriyle. */
 export function sectionsFor(locale: Locale): Section[] {

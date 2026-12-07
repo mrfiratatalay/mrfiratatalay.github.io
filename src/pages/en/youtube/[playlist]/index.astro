@@ -1,0 +1,12 @@
+---
+import PlaylistView from '../../../../views/PlaylistView.astro';
+import { playlists } from '../../../../lib/site/youtube.ts';
+
+export function getStaticPaths() {
+  return playlists.map((playlist) => ({ params: { playlist: playlist.slug }, props: { playlist } }));
+}
+
+const { playlist } = Astro.props;
+---
+
+<PlaylistView locale="en" playlist={playlist} />

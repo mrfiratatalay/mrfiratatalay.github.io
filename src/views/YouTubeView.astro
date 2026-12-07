@@ -1,0 +1,48 @@
+---
+/** "YouTube" klasörü: oynatma listeleri alt klasör olarak durur. */
+import { ArrowUpRight } from 'lucide-react';
+import Window from '../components/desktop/Window.astro';
+import AppIcon from '../components/icons/AppIcon.tsx';
+import FolderIcon from '../components/icons/FolderIcon.astro';
+import DesktopLayout from '../layouts/DesktopLayout.astro';
+import { localePaths } from '../lib/content/urls.ts';
+import type { Locale } from '../lib/i18n/locales.ts';
+import { useTranslations } from '../lib/i18n/ui.ts';
+import { playlists } from '../lib/site/youtube.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const paths = localePaths(locale);
+const title = t.sections.youtube.label;
+---
+
+<DesktopLayout locale={locale} title={title} description={t.youtube.description} section="youtube">
+  <Window locale={locale} id="main" variant="main" title={title} icon="youtube" section="youtube" closeHref={paths.home} backHref={paths.home} backLabel={t.sections.home.label}>
+    <header class="page-head">
+      <p class="page-head__eyebrow"><AppIcon name="youtube" /> {title}</p>
+      <h1 class="page-title">{title}</h1>
+    </header>
+    <ul class="app-directory">
+      {playlists.map((playlist) => (
+        <li>
+          <a class="app-directory__entry" href={paths.playlist(playlist.slug)}>
+            <FolderIcon icon="youtube" size="large" />
+            <div class="app-directory__details">
+              <h2 lang="tr">{playlist.name[locale]}</h2>
+              <p>{playlist.description[locale]}</p>
+              <p class="app-directory__platforms">{t.youtube.lessons(playlist.lessons.length)}</p>
+            </div>
+            <span class="app-directory__action">
+              <span>{t.youtube.openPlaylist}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Window>
+</DesktopLayout>
