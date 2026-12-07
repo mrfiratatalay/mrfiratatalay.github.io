@@ -30,7 +30,7 @@ const title = playlist.name[locale];
     <ul class="app-directory">
       {playlist.lessons.map((lesson) => (
         <li>
-          <a class="app-directory__entry" href={lesson.href}>
+          <a class="app-directory__entry" href={lesson.href} target="_blank" rel="noopener">
             <AppIcon name="youtube" size={72} />
             <div class="app-directory__details">
               <h2>{lesson.title[locale]}</h2>
