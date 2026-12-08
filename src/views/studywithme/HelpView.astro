@@ -114,7 +114,10 @@ const handwritten = !['ja', 'ko', 'zh-Hans', 'zh-Hant', 'ar'].includes(locale);
                 <section class="help-entry" aria-labelledby="purchase-title">
                   <h2 id="purchase-title">{privacyCopy.purchases[0]}</h2>
                   <p>{privacyCopy.purchases[1]}</p>
-                  <p class="reference"><a href="https://www.apple.com/legal/privacy/data/en/appstore/">Apple App Store <span aria-hidden="true">↗</span></a></p>
+                  <p class="reference privacy-contacts">
+                    <a href="https://www.apple.com/legal/privacy/data/en/appstore/">Apple App Store <span aria-hidden="true">↗</span></a>
+                    <a href="https://policies.google.com/privacy">Google Play <span aria-hidden="true">↗</span></a>
+                  </p>
                 </section>
                 <section class="help-entry" aria-labelledby="retention-title">
                   <h2 id="retention-title">{privacyCopy.removal[0]}</h2>
